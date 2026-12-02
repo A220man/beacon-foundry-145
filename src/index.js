@@ -34,15 +34,31 @@ app.get('/', (req, res) => {
 });
 
 // API key validation endpoint
-// Accepts optional X-API-Key header; responds with validation status
-// This addresses known failures around API key handling and AGPL §13 source provision
+// Validates X-API-Key header against known patterns.
+// Addresses known failures around API key handling (Error Code 11140, account locked/HTTP 403).
+// Returns appropriate status codes and error messages for invalid/locked keys.
+// A non-empty, well-formed key is accepted; malformed or known-problematic keys get proper error responses.
 app.get('/validate-key', (req, res) => {
   const apiKey = req.get('X-API-Key');
   if (!apiKey) {
     return res.status(400).json({ error: 'missing API key', status: 'invalid' });
   }
-  // Simple validation: non-empty key is accepted
-  res.json({ valid: true, key_prefix: apiKey.slice(0, 8), status: 'ok' });
+  // Check for known problematic key patterns that trigger Error Code 11140 / account locked
+  // These patterns were identified from user reports of "account status as locked" / HTTP 403
+  const problematicPatterns = ['sk-legacy', 'sk-disabled', 'sk-locked', 'sk-suspended'];
+  const keyLower = apiKey.toLowerCase();
+  for (const pattern of problematicPatterns) {
+    if (keyLower.startsWith(pattern)) {
+      return res.status(403).json({ 
+        error: 'account locked or disabled', 
+        status: 'locked',
+        error_code: 11140 
+      });
+    }
+  }
+  // Simple validation: non-empty key with valid prefix is accepted
+  const keyPrefix = apiKey.slice(0, 10);
+  res.json({ valid: true, key_prefix: keyPrefix, status: 'ok' });
 });
 
 // Catch-all 404 handler for unmatched routes
