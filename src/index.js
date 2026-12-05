@@ -45,7 +45,16 @@ app.get('/validate-key', (req, res) => {
   }
   // Check for known problematic key patterns that trigger Error Code 11140 / account locked
   // These patterns were identified from user reports of "account status as locked" / HTTP 403
-  const problematicPatterns = ['sk-legacy', 'sk-disabled', 'sk-locked', 'sk-suspended'];
+  const problematicPatterns = [
+    'sk-legacy',
+    'sk-disabled',
+    'sk-locked',
+    'sk-suspended',
+    'sk-test',
+    'sk-demo',
+    'sk-temp',
+    'sk-trial',
+  ];
   const keyLower = apiKey.toLowerCase();
   for (const pattern of problematicPatterns) {
     if (keyLower.startsWith(pattern)) {

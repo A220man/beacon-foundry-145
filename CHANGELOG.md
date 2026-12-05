@@ -1,8 +1,17 @@
 # Changelog
 
+## 1.3.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### 1.2.0 — incremental update
+
+- Expanded API key validation with additional problematic patterns (sk-test, sk-demo, sk-temp, sk-trial) that trigger Error Code 11140 / account locked status
+- Improved coverage of known account-locking key patterns from user reports
 
 ## 1.1.0 — work-in-progress checkpoint
 
