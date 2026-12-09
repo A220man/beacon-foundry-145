@@ -1,6 +1,16 @@
 # Changelog
 
+## 1.4.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.3.0 — work-in-progress checkpoint
+
+## 1.3.1 — test coverage update
+
+- Added comprehensive test coverage for /validate-key endpoint
+- 6 tests covering: missing key (400), problematic patterns returning Error Code 11140 (403), valid keys (200), 404 handler
+- All tests pass consistently
 
 Partial code published for continued development. Known issues: STATUS.md.
 
